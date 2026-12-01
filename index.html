@@ -64,10 +64,6 @@
     transition: background-color 0.25s ease, color 0.25s ease;
   }
 
-  ::-webkit-scrollbar { width: 5px; height: 5px; }
-  ::-webkit-scrollbar-track { background: transparent; }
-  ::-webkit-scrollbar-thumb { background: rgba(150, 150, 180, 0.25); border-radius: 10px; }
-
   .auth-overlay {
     position: fixed;
     inset: 0;
@@ -100,7 +96,6 @@
     border-radius: 999px;
     font-size: 11px;
     font-weight: 700;
-    letter-spacing: 0.4px;
     background: rgba(255, 153, 51, 0.12);
     border: 1px solid rgba(255, 153, 51, 0.3);
     color: #ffb86c;
@@ -110,19 +105,13 @@
   .auth-title {
     font-size: 25px;
     font-weight: 900;
-    letter-spacing: -0.4px;
     background: linear-gradient(90deg, #ff9933 0%, #ffffff 50%, #22c55e 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     margin-bottom: 6px;
   }
 
-  .auth-subtitle {
-    font-size: 13px;
-    color: #9898b8;
-    line-height: 1.5;
-    margin-bottom: 18px;
-  }
+  .auth-subtitle { font-size: 13px; color: #9898b8; line-height: 1.5; margin-bottom: 18px; }
 
   .segmented-control {
     display: grid;
@@ -144,22 +133,11 @@
     font-size: 12.5px;
     font-weight: 700;
     cursor: pointer;
-    transition: all 0.2s ease;
   }
-  .seg-btn.active {
-    background: var(--brand-violet);
-    color: #fff;
-    box-shadow: 0 4px 14px rgba(124, 77, 255, 0.35);
-  }
+  .seg-btn.active { background: var(--brand-violet); color: #fff; }
 
   .field-group { margin-bottom: 12px; }
-  .field-label {
-    display: block;
-    font-size: 11.5px;
-    font-weight: 700;
-    color: var(--text-secondary);
-    margin-bottom: 5px;
-  }
+  .field-label { display: block; font-size: 11.5px; font-weight: 700; color: var(--text-secondary); margin-bottom: 5px; }
 
   .input-control {
     width: 100%;
@@ -170,17 +148,13 @@
     color: var(--text-primary);
     font-size: 13.5px;
     outline: none;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
   .auth-panel .input-control {
     background: #1d1d2c;
     border-color: rgba(255, 255, 255, 0.08);
     color: #f5f5fa;
   }
-  .input-control:focus {
-    border-color: var(--brand-violet);
-    box-shadow: 0 0 0 3px rgba(124, 77, 255, 0.16);
-  }
+  .input-control:focus { border-color: var(--brand-violet); }
 
   .otp-flex { display: flex; gap: 8px; }
   .btn-otp {
@@ -188,7 +162,18 @@
     border: 1px solid rgba(255, 153, 51, 0.4);
     color: #ffb86c;
     border-radius: var(--radius-md);
-    padding: 0 14px;
+    padding: 0 12px;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .btn-verify-otp {
+    background: rgba(0, 230, 118, 0.14);
+    border: 1px solid rgba(0, 230, 118, 0.4);
+    color: #69f0ae;
+    border-radius: var(--radius-md);
+    padding: 0 12px;
     font-size: 12px;
     font-weight: 800;
     white-space: nowrap;
@@ -204,12 +189,7 @@
     font-size: 13.5px;
     font-weight: 800;
     cursor: pointer;
-    box-shadow: 0 8px 20px rgba(255, 46, 85, 0.28);
-    transition: transform 0.15s ease, filter 0.2s ease;
   }
-  .btn-primary:hover { filter: brightness(1.06); }
-  .btn-primary:active { transform: scale(0.98); }
-
   .btn-secondary {
     background: var(--bg-input);
     border: 1px solid var(--border-strong);
@@ -228,8 +208,6 @@
     top: 0;
     z-index: 120;
     background: var(--bg-surface);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
     border-bottom: 1px solid var(--border-subtle);
     padding: 11px 16px;
     display: flex;
@@ -239,529 +217,118 @@
 
   .brand-left { display: flex; align-items: center; gap: 10px; cursor: pointer; }
   .brand-mark {
-    width: 36px;
-    height: 36px;
-    border-radius: 11px;
+    width: 36px; height: 36px; border-radius: 11px;
     background: linear-gradient(135deg, var(--brand-saffron), var(--brand-red));
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-    box-shadow: 0 4px 14px rgba(255, 46, 85, 0.28);
+    display: flex; align-items: center; justify-content: center; font-size: 18px;
   }
-  .brand-meta h2 { font-size: 16.5px; font-weight: 850; letter-spacing: -0.2px; }
-  .status-line {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 10.5px;
-    font-weight: 600;
-    color: var(--brand-green);
-    margin-top: 1px;
-  }
-  .status-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--brand-green);
-  }
+  .brand-meta h2 { font-size: 16.5px; font-weight: 850; }
+  .status-line { display: flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 600; color: var(--brand-green); margin-top: 1px; }
+  .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--brand-green); }
 
   .settings-trigger-btn {
-    background: var(--bg-input);
-    border: 1px solid var(--border-strong);
-    color: var(--text-primary);
-    padding: 7px 13px;
-    border-radius: 12px;
-    font-size: 12.5px;
-    font-weight: 750;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    cursor: pointer;
-    transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
-  }
-  .settings-trigger-btn:hover {
-    border-color: var(--brand-violet);
-    background: rgba(124, 77, 255, 0.14);
-  }
-  .settings-trigger-btn:active { transform: scale(0.96); }
-
-  .workspace {
-    width: 100%;
-    max-width: 660px;
-    padding: 14px 16px;
+    background: var(--bg-input); border: 1px solid var(--border-strong); color: var(--text-primary);
+    padding: 7px 13px; border-radius: 12px; font-size: 12.5px; font-weight: 750;
+    display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
   }
 
+  .workspace { width: 100%; max-width: 660px; padding: 14px 16px; }
   .view-panel { display: none; }
-  .view-panel.active { display: block; animation: panelIn 0.24s ease; }
+  .view-panel.active { display: block; }
 
-  @keyframes panelIn {
-    from { opacity: 0; transform: translateY(6px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .filter-strip {
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    padding-bottom: 6px;
-    margin-bottom: 14px;
-    scrollbar-width: none;
-  }
+  .filter-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; scrollbar-width: none; }
   .filter-strip::-webkit-scrollbar { display: none; }
-
   .chip-btn {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    color: var(--text-secondary);
-    padding: 7px 14px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 700;
-    white-space: nowrap;
-    cursor: pointer;
-    transition: all 0.2s ease;
+    background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary);
+    padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer;
   }
-  .chip-btn.active {
-    background: var(--brand-violet);
-    border-color: var(--brand-violet);
-    color: #fff;
-    box-shadow: 0 4px 14px rgba(124, 77, 255, 0.32);
-  }
+  .chip-btn.active { background: var(--brand-violet); border-color: var(--brand-violet); color: #fff; }
 
   .surface-card {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-lg);
-    padding: 16px;
-    margin-bottom: 14px;
-    box-shadow: var(--shadow-card);
+    background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);
+    padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow-card);
   }
-
-  .card-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 12px;
-  }
-
+  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
   .author-trigger { display: flex; align-items: center; gap: 11px; cursor: pointer; }
-
   .avatar {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    object-fit: cover;
+    width: 42px; height: 42px; border-radius: 50%; object-fit: cover;
     background: linear-gradient(135deg, var(--brand-violet), var(--brand-red));
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 800;
-    font-size: 16px;
-    color: #fff;
-    flex-shrink: 0;
-    border: 1.5px solid var(--border-strong);
+    display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; color: #fff; flex-shrink: 0;
   }
-  .avatar-xl {
-    width: 80px;
-    height: 80px;
-    font-size: 30px;
-    border: 2.5px solid var(--brand-saffron);
-  }
-
-  .author-info h4 {
-    font-size: 14.5px;
-    font-weight: 800;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
+  .avatar-xl { width: 80px; height: 80px; font-size: 30px; border: 2.5px solid var(--brand-saffron); }
+  .author-info h4 { font-size: 14.5px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
   .author-info span { font-size: 11.5px; color: var(--text-muted); }
-
-  .online-indicator {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--brand-green);
-    box-shadow: 0 0 8px rgba(0, 230, 118, 0.65);
-    display: inline-block;
-  }
+  .online-indicator { width: 8px; height: 8px; border-radius: 50%; background: var(--brand-green); display: inline-block; }
 
   .follow-pill {
-    background: rgba(124, 77, 255, 0.16);
-    border: 1px solid rgba(124, 77, 255, 0.45);
-    color: var(--brand-violet);
-    padding: 6px 12px;
-    border-radius: var(--radius-sm);
-    font-size: 11.5px;
-    font-weight: 700;
-    cursor: pointer;
+    background: rgba(124, 77, 255, 0.16); border: 1px solid rgba(124, 77, 255, 0.45);
+    color: var(--brand-violet); padding: 6px 12px; border-radius: var(--radius-sm); font-size: 11.5px; font-weight: 700; cursor: pointer;
   }
-  .follow-pill.following {
-    background: transparent;
-    border-color: var(--border-strong);
-    color: var(--text-secondary);
-  }
+  .follow-pill.following { background: transparent; border-color: var(--border-strong); color: var(--text-secondary); }
 
-  .post-body {
-    font-size: 14.5px;
-    line-height: 1.58;
-    color: var(--text-primary);
-    margin-bottom: 12px;
-    word-wrap: break-word;
-  }
-
-  .post-media img,
-  .post-media video {
-    width: 100%;
-    max-height: 320px;
-    border-radius: var(--radius-md);
-    margin-bottom: 12px;
-    background: #050508;
-    object-fit: cover;
-    border: 1px solid var(--border-subtle);
-  }
+  .post-body { font-size: 14.5px; line-height: 1.58; margin-bottom: 12px; word-wrap: break-word; }
+  .post-media img, .post-media video { width: 100%; max-height: 320px; border-radius: var(--radius-md); margin-bottom: 12px; background: #050508; object-fit: cover; }
 
   .poll-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .poll-btn {
-    padding: 10px 12px;
-    border-radius: var(--radius-md);
-    border: 1px solid var(--border-subtle);
-    background: var(--bg-input);
-    font-size: 13px;
-    font-weight: 750;
-    cursor: pointer;
-  }
-  .poll-btn.red { color: #ff2e55; border-color: rgba(255, 46, 85, 0.32); }
-  .poll-btn.green { color: #00b862; border-color: rgba(0, 230, 118, 0.32); }
+  .poll-btn { padding: 10px 12px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); background: var(--bg-input); font-size: 13px; font-weight: 750; cursor: pointer; }
+  .poll-btn.red { color: #ff2e55; }
+  .poll-btn.green { color: #00b862; }
 
-  .discussion-area {
-    margin-top: 13px;
-    padding-top: 11px;
-    border-top: 1px solid var(--border-subtle);
-  }
-  .comment-row {
-    background: var(--bg-input);
-    border-radius: var(--radius-sm);
-    padding: 7px 10px;
-    font-size: 12.5px;
-    margin-bottom: 6px;
-    color: var(--text-primary);
-  }
+  .discussion-area { margin-top: 13px; padding-top: 11px; border-top: 1px solid var(--border-subtle); }
+  .comment-row { background: var(--bg-input); border-radius: var(--radius-sm); padding: 7px 10px; font-size: 12.5px; margin-bottom: 6px; }
   .comment-form { display: flex; gap: 8px; margin-top: 8px; }
 
-  .stats-row {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    flex: 1;
-    text-align: center;
-  }
+  .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; flex: 1; text-align: center; }
   .stat-value { font-size: 17px; font-weight: 850; }
-  .stat-label { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+  .stat-label { font-size: 11px; color: var(--text-muted); }
 
-  .thread-item {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    padding: 12px 14px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 10px;
-    cursor: pointer;
-  }
-
-  .chat-shell {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius-lg);
-    display: flex;
-    flex-direction: column;
-    height: 74vh;
-    overflow: hidden;
-    box-shadow: var(--shadow-card);
-  }
-
-  .chat-topbar {
-    padding: 12px 15px;
-    background: var(--bg-elevated);
-    border-bottom: 1px solid var(--border-subtle);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
+  .thread-item { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 12px 14px; display: flex; align-items: center; gap: 12px; margin-bottom: 10px; cursor: pointer; }
+  .chat-shell { background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); display: flex; flex-direction: column; height: 74vh; overflow: hidden; }
+  .chat-topbar { padding: 12px 15px; background: var(--bg-elevated); border-bottom: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; }
   .call-btn-group { display: flex; gap: 8px; }
-  .btn-call {
-    background: rgba(0, 230, 118, 0.14);
-    border: 1px solid rgba(0, 230, 118, 0.42);
-    color: #00c86b;
-    border-radius: var(--radius-sm);
-    padding: 7px 11px;
-    font-size: 12px;
-    font-weight: 800;
-    cursor: pointer;
-  }
-
-  .message-stream {
-    flex: 1;
-    padding: 14px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .msg-bubble {
-    max-width: 78%;
-    padding: 10px 14px;
-    border-radius: 16px;
-    font-size: 13.5px;
-    line-height: 1.45;
-    word-wrap: break-word;
-  }
-  .msg-bubble.out {
-    align-self: flex-end;
-    background: var(--msg-sent);
-    color: #fff;
-    border-bottom-right-radius: 4px;
-  }
-  .msg-bubble.in {
-    align-self: flex-start;
-    background: var(--msg-recv);
-    border: 1px solid var(--border-subtle);
-    color: var(--text-primary);
-    border-bottom-left-radius: 4px;
-  }
-  .msg-bubble img,
-  .msg-bubble video {
-    max-width: 220px;
-    max-height: 220px;
-    border-radius: 10px;
-    margin-top: 6px;
-    display: block;
-  }
+  .btn-call { background: rgba(0, 230, 118, 0.14); border: 1px solid rgba(0, 230, 118, 0.42); color: #00c86b; border-radius: var(--radius-sm); padding: 7px 11px; font-size: 12px; font-weight: 800; cursor: pointer; }
+  .message-stream { flex: 1; padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+  .msg-bubble { max-width: 78%; padding: 10px 14px; border-radius: 16px; font-size: 13.5px; line-height: 1.45; word-wrap: break-word; }
+  .msg-bubble.out { align-self: flex-end; background: var(--msg-sent); color: #fff; border-bottom-right-radius: 4px; }
+  .msg-bubble.in { align-self: flex-start; background: var(--msg-recv); border: 1px solid var(--border-subtle); border-bottom-left-radius: 4px; }
+  .msg-bubble img, .msg-bubble video { max-width: 220px; max-height: 220px; border-radius: 10px; margin-top: 6px; display: block; }
   .msg-bubble audio { width: 210px; height: 36px; margin-top: 6px; display: block; }
   .msg-meta { font-size: 10px; opacity: 0.7; text-align: right; margin-top: 4px; }
+  .composer-bar { padding: 9px 11px; background: var(--bg-elevated); border-top: 1px solid var(--border-subtle); display: flex; align-items: center; gap: 7px; }
+  .tool-icon-btn { background: var(--bg-input); border: 1px solid var(--border-subtle); color: var(--text-primary); border-radius: var(--radius-sm); padding: 9px 11px; font-size: 14px; cursor: pointer; }
+  .tool-icon-btn.recording { background: rgba(255, 46, 85, 0.22); border-color: var(--brand-red); color: #ff2e55; }
 
-  .composer-bar {
-    padding: 9px 11px;
-    background: var(--bg-elevated);
-    border-top: 1px solid var(--border-subtle);
-    display: flex;
-    align-items: center;
-    gap: 7px;
-  }
-
-  .tool-icon-btn {
-    background: var(--bg-input);
-    border: 1px solid var(--border-subtle);
-    color: var(--text-primary);
-    border-radius: var(--radius-sm);
-    padding: 9px 11px;
-    font-size: 14px;
-    cursor: pointer;
-  }
-  .tool-icon-btn.recording {
-    background: rgba(255, 46, 85, 0.22);
-    border-color: var(--brand-red);
-    color: #ff2e55;
-  }
-
-  .settings-section-title {
-    font-size: 11px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.6px;
-    color: var(--text-muted);
-    margin: 14px 0 8px;
-  }
-
-  .setting-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 12px 14px;
-    background: var(--bg-input);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    margin-bottom: 8px;
-    cursor: pointer;
-  }
+  .settings-section-title { font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--text-muted); margin: 14px 0 8px; }
+  .setting-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); margin-bottom: 8px; cursor: pointer; }
   .setting-row-info h4 { font-size: 13.5px; font-weight: 750; }
   .setting-row-info p { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
-
-  .switch {
-    position: relative;
-    display: inline-block;
-    width: 44px;
-    height: 24px;
-    flex-shrink: 0;
-  }
+  .switch { position: relative; display: inline-block; width: 44px; height: 24px; flex-shrink: 0; }
   .switch input { opacity: 0; width: 0; height: 0; }
-  .slider {
-    position: absolute;
-    cursor: pointer;
-    inset: 0;
-    background-color: #3a3a52;
-    transition: 0.25s;
-    border-radius: 34px;
-  }
-  .slider:before {
-    position: absolute;
-    content: "";
-    height: 18px;
-    width: 18px;
-    left: 3px;
-    bottom: 3px;
-    background-color: white;
-    transition: 0.25s;
-    border-radius: 50%;
-  }
+  .slider { position: absolute; cursor: pointer; inset: 0; background-color: #3a3a52; transition: 0.25s; border-radius: 34px; }
+  .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: 0.25s; border-radius: 50%; }
   input:checked + .slider { background-color: var(--brand-violet); }
   input:checked + .slider:before { transform: translateX(20px); }
 
-  .call-screen {
-    position: fixed;
-    inset: 0;
-    background: rgba(7, 7, 12, 0.96);
-    backdrop-filter: blur(12px);
-    z-index: 800;
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    padding: 32px 20px;
-    color: #fff;
-  }
+  .call-screen { position: fixed; inset: 0; background: rgba(7, 7, 12, 0.96); z-index: 800; display: none; flex-direction: column; align-items: center; justify-content: space-between; padding: 32px 20px; color: #fff; }
   .call-screen.open { display: flex; }
-
-  .stream-stage {
-    width: 100%;
-    max-width: 520px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    align-items: center;
-  }
-  video.stream-view {
-    width: 100%;
-    max-height: 260px;
-    border-radius: var(--radius-lg);
-    background: #12121d;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    object-fit: cover;
-  }
-
+  .stream-stage { width: 100%; max-width: 520px; display: flex; flex-direction: column; gap: 12px; align-items: center; }
+  video.stream-view { width: 100%; max-height: 260px; border-radius: var(--radius-lg); background: #12121d; border: 1px solid rgba(255, 255, 255, 0.16); object-fit: cover; }
   .call-actions-bar { display: flex; gap: 14px; }
-  .btn-decline {
-    background: var(--brand-red);
-    color: #fff;
-    border: none;
-    border-radius: 999px;
-    padding: 13px 24px;
-    font-size: 14px;
-    font-weight: 800;
-    cursor: pointer;
-  }
-  .btn-accept {
-    background: var(--brand-green);
-    color: #06120b;
-    border: none;
-    border-radius: 999px;
-    padding: 13px 24px;
-    font-size: 14px;
-    font-weight: 800;
-    cursor: pointer;
-  }
+  .btn-decline { background: var(--brand-red); color: #fff; border: none; border-radius: 999px; padding: 13px 24px; font-size: 14px; font-weight: 800; cursor: pointer; }
+  .btn-accept { background: var(--brand-green); color: #06120b; border: none; border-radius: 999px; padding: 13px 24px; font-size: 14px; font-weight: 800; cursor: pointer; }
 
-  .bottom-dock {
-    position: fixed;
-    bottom: 0;
-    width: 100%;
-    max-width: 660px;
-    background: var(--bg-surface);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border-top: 1px solid var(--border-subtle);
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    padding: 8px 0;
-    z-index: 250;
-  }
-
-  .dock-btn {
-    background: none;
-    border: none;
-    color: var(--text-muted);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 3px;
-    font-size: 11px;
-    font-weight: 700;
-    cursor: pointer;
-  }
+  .bottom-dock { position: fixed; bottom: 0; width: 100%; max-width: 660px; background: var(--bg-surface); border-top: 1px solid var(--border-subtle); display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 0; z-index: 250; }
+  .dock-btn { background: none; border: none; color: var(--text-muted); display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 700; cursor: pointer; }
   .dock-btn .ico { font-size: 18px; }
   .dock-btn.active { color: var(--brand-saffron); }
 
-  .dialog-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.8);
-    backdrop-filter: blur(8px);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-    z-index: 450;
-  }
+  .dialog-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 450; }
   .dialog-backdrop.open { display: flex; }
+  .dialog-card { background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: var(--radius-xl); width: 100%; max-width: 460px; padding: 22px; max-height: 90vh; overflow-y: auto; }
 
-  .dialog-card {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius-xl);
-    width: 100%;
-    max-width: 460px;
-    padding: 22px;
-    max-height: 90vh;
-    overflow-y: auto;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
-  }
-
-  .toast-banner {
-    position: fixed;
-    top: 68px;
-    left: 50%;
-    transform: translateX(-50%) translateY(-18px);
-    background: var(--bg-elevated);
-    border: 1px solid rgba(255, 153, 51, 0.45);
-    color: var(--text-primary);
-    padding: 9px 18px;
-    border-radius: 999px;
-    font-size: 12.5px;
-    font-weight: 700;
-    opacity: 0;
-    pointer-events: none;
-    transition: all 0.28s ease;
-    z-index: 900;
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
-  }
+  .toast-banner { position: fixed; top: 68px; left: 50%; transform: translateX(-50%) translateY(-18px); background: var(--bg-elevated); border: 1px solid rgba(255, 153, 51, 0.45); color: var(--text-primary); padding: 9px 18px; border-radius: 999px; font-size: 12.5px; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.28s ease; z-index: 900; }
   .toast-banner.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-  .app-footer {
-    margin-top: 26px;
-    text-align: center;
-    font-size: 11.5px;
-    color: var(--text-muted);
-    line-height: 1.6;
-    padding: 16px 10px;
-    border-top: 1px solid var(--border-subtle);
-  }
+  .app-footer { margin-top: 26px; text-align: center; font-size: 11.5px; color: var(--text-muted); line-height: 1.6; padding: 16px 10px; border-top: 1px solid var(--border-subtle); }
 </style>
 </head>
 <body>
@@ -772,7 +339,7 @@
     <div class="auth-panel">
       <div class="brand-chip">🇮🇳 FLAGD INDIA • SOCIAL & MESSAGING</div>
       <h1 class="auth-title">FLAGD INDIA</h1>
-      <p class="auth-subtitle">Mobile number, OTP aur password se login karein. Apni profile banayein, posts karein, aur private chat ya audio/video calls karein.</p>
+      <p class="auth-subtitle">Number daalein, OTP bhejein, khud OTP type karke verify karein, aur password se login/register karein.</p>
 
       <div class="segmented-control">
         <button class="seg-btn active" id="tabLogin" onclick="switchAuthMode('login')">Sign In</button>
@@ -781,16 +348,19 @@
 
       <div class="field-group">
         <label class="field-label" style="color:#9898b8;">Mobile Number</label>
-        <input type="tel" id="authPhone" class="input-control" placeholder="9876543210 or +919876543210">
+        <div class="otp-flex">
+          <input type="tel" id="authPhone" class="input-control" placeholder="9876543210 or +919876543210">
+          <button type="button" class="btn-otp" onclick="requestOtpToPhone()">Send OTP</button>
+        </div>
       </div>
 
       <div class="field-group">
-        <label class="field-label" style="color:#9898b8;">OTP Verification</label>
+        <label class="field-label" style="color:#9898b8;">Enter 6-Digit OTP (Khud Type Karein)</label>
         <div class="otp-flex">
-          <input type="text" id="authOtpInput" class="input-control" maxlength="6" placeholder="6-digit OTP">
-          <button type="button" class="btn-otp" onclick="sendDemoOTP()">Send OTP</button>
+          <input type="text" id="authOtpInput" class="input-control" maxlength="6" inputmode="numeric" placeholder="6-digit OTP likhein">
+          <button type="button" class="btn-verify-otp" onclick="verifyManualOtp()">Verify OTP</button>
         </div>
-        <div id="otpStatusText" style="font-size: 11px; color: var(--brand-green); margin-top: 5px;"></div>
+        <div id="otpStatusText" style="font-size: 11.5px; color: #ffb86c; margin-top: 5px;"></div>
       </div>
 
       <div class="field-group">
@@ -816,7 +386,7 @@
       <button class="btn-primary" id="authSubmitBtn" style="width: 100%; margin-top: 6px;" onclick="handleAuthSubmit()">Continue to FLAGD</button>
 
       <div style="text-align: center; font-size: 11px; color: #6c6c8a; margin-top: 16px; line-height: 1.5;">
-        Demo Credentials: <code>9876543210</code> / <code>pass123</code><br>
+        Demo User: <code>9876543210</code> / <code>pass123</code><br>
         Crafted with care • <strong>Made by Suraj</strong>
       </div>
     </div>
@@ -840,7 +410,6 @@
   </header>
 
   <main class="workspace">
-
     <section class="view-panel active" id="view-feed">
       <div class="filter-strip">
         <button class="chip-btn active" onclick="setFeedFilter('all', this)">All Posts</button>
@@ -886,8 +455,8 @@
 
           <div class="composer-bar">
             <input type="file" id="dmAttachmentInput" accept="image/*,video/*" style="display:none;" onchange="handleDmMedia(event)">
-            <button type="button" class="tool-icon-btn" title="Attach Photo or Video" onclick="document.getElementById('dmAttachmentInput').click()">📎</button>
-            <button type="button" class="tool-icon-btn" id="voiceBtn" title="Record Voice Note" onclick="toggleVoiceNote()">🎤</button>
+            <button type="button" class="tool-icon-btn" onclick="document.getElementById('dmAttachmentInput').click()">📎</button>
+            <button type="button" class="tool-icon-btn" id="voiceBtn" onclick="toggleVoiceNote()">🎤</button>
             <input type="text" id="dmInput" class="input-control" style="padding: 9px 12px;" placeholder="Write a message..." onkeypress="if(event.key==='Enter') sendTextMessage()">
             <button type="button" class="btn-primary" style="padding: 9px 14px;" onclick="sendTextMessage()">Send</button>
           </div>
@@ -907,62 +476,30 @@
         <h3 style="font-size:18px; font-weight:850;">⚙️ App Settings</h3>
         <button onclick="closeSettingsDialog()" style="background:none; border:none; color:var(--text-secondary); font-size:24px; cursor:pointer;">&times;</button>
       </div>
-
       <div class="settings-section-title">Appearance & Theme</div>
       <div class="setting-row">
-        <div class="setting-row-info">
-          <h4>Dark Mode</h4>
-          <p>Switch between Dark and Light theme</p>
-        </div>
-        <label class="switch">
-          <input type="checkbox" id="darkModeToggle" checked onchange="toggleAppTheme()">
-          <span class="slider"></span>
-        </label>
+        <div class="setting-row-info"><h4>Dark Mode</h4><p>Switch between Dark and Light theme</p></div>
+        <label class="switch"><input type="checkbox" id="darkModeToggle" checked onchange="toggleAppTheme()"><span class="slider"></span></label>
       </div>
-
       <div class="settings-section-title">Privacy & Notifications</div>
       <div class="setting-row">
-        <div class="setting-row-info">
-          <h4>Show Online Status</h4>
-          <p>Let others see when you are active</p>
-        </div>
-        <label class="switch">
-          <input type="checkbox" id="onlineStatusToggle" checked onchange="saveAppPreferences()">
-          <span class="slider"></span>
-        </label>
+        <div class="setting-row-info"><h4>Show Online Status</h4><p>Let others see when you are active</p></div>
+        <label class="switch"><input type="checkbox" id="onlineStatusToggle" checked onchange="saveAppPreferences()"><span class="slider"></span></label>
       </div>
-
       <div class="setting-row">
-        <div class="setting-row-info">
-          <h4>Allow Direct Messages & Calls</h4>
-          <p>Receive private chats and audio/video calls</p>
-        </div>
-        <label class="switch">
-          <input type="checkbox" id="allowDmToggle" checked onchange="saveAppPreferences()">
-          <span class="slider"></span>
-        </label>
+        <div class="setting-row-info"><h4>Allow Direct Messages & Calls</h4><p>Receive private chats and audio/video calls</p></div>
+        <label class="switch"><input type="checkbox" id="allowDmToggle" checked onchange="saveAppPreferences()"><span class="slider"></span></label>
       </div>
-
       <div class="settings-section-title">Account</div>
       <div class="setting-row" onclick="closeSettingsDialog(); openProfileDialog();">
-        <div class="setting-row-info">
-          <h4>✏️ Edit Profile, DP & Bio</h4>
-          <p>Update your name, city, bio, or photo</p>
-        </div>
+        <div class="setting-row-info"><h4>✏️ Edit Profile, DP & Bio</h4><p>Update your name, city, bio, or photo</p></div>
         <span style="color:var(--text-muted); font-weight:700;">→</span>
       </div>
-
       <div class="setting-row" onclick="clearLocalChatCache()">
-        <div class="setting-row-info">
-          <h4>🧹 Clear Chat History Cache</h4>
-          <p>Free up local storage space</p>
-        </div>
+        <div class="setting-row-info"><h4>🧹 Clear Chat History Cache</h4><p>Free up local storage space</p></div>
         <span style="color:var(--text-muted); font-weight:700;">Clear</span>
       </div>
-
-      <button class="btn-primary" style="width:100%; margin-top:10px;" onclick="closeSettingsDialog(); signOut();">
-        🚪 Sign Out
-      </button>
+      <button class="btn-primary" style="width:100%; margin-top:10px;" onclick="closeSettingsDialog(); signOut();">🚪 Sign Out</button>
     </div>
   </div>
 
@@ -971,12 +508,10 @@
       <div id="callHeading" style="font-size: 19px; font-weight: 850;">Connecting...</div>
       <div id="callSubtext" style="font-size: 12.5px; color: #9898b8; margin-top: 4px;">WebRTC Peer Stream</div>
     </div>
-
     <div class="stream-stage">
       <video id="remoteStreamVideo" class="stream-view" autoplay playsinline></video>
       <video id="localStreamVideo" class="stream-view" autoplay playsinline muted style="max-height: 125px; width: 185px;"></video>
     </div>
-
     <div class="call-actions-bar" id="callActionButtons">
       <button class="btn-decline" onclick="endActiveCall()">End Call</button>
     </div>
@@ -1081,7 +616,7 @@
       id: 101,
       authorPhone: "+919876543210",
       category: "College & Exam",
-      text: "Welcome to FLAGD India! Sign in with your phone number, OTP, and password to share posts, voice notes, photos, videos, and start private calls.",
+      text: "Welcome to FLAGD India. Sign in with your phone number, OTP, and password to share posts, voice notes, photos, videos, and start private calls.",
       media: null,
       redVotes: 14,
       greenVotes: 96,
@@ -1089,11 +624,11 @@
     }
   ];
 
-  let usersDB = JSON.parse(localStorage.getItem('flagd_index_users')) || seedUsers;
-  let postsDB = JSON.parse(localStorage.getItem('flagd_index_posts')) || seedPosts;
-  let messagesDB = JSON.parse(localStorage.getItem('flagd_index_msgs')) || {};
-  let currentUser = JSON.parse(localStorage.getItem('flagd_index_session')) || null;
-  let appPrefs = JSON.parse(localStorage.getItem('flagd_index_prefs')) || {
+  let usersDB = JSON.parse(localStorage.getItem('flagd_v5_users')) || seedUsers;
+  let postsDB = JSON.parse(localStorage.getItem('flagd_v5_posts')) || seedPosts;
+  let messagesDB = JSON.parse(localStorage.getItem('flagd_v5_msgs')) || {};
+  let currentUser = JSON.parse(localStorage.getItem('flagd_v5_session')) || null;
+  let appPrefs = JSON.parse(localStorage.getItem('flagd_v5_prefs')) || {
     darkMode: true,
     onlineStatus: true,
     allowDm: true
@@ -1103,7 +638,8 @@
   let isServerLive = false;
   let authMode = 'login';
   let activeFilter = 'all';
-  let generatedOTP = null;
+  let sentOtpCode = null;
+  let otpVerifiedFlag = false;
   let activePartnerPhone = null;
   let activeDmList = [];
   let pendingDpBase64 = null;
@@ -1121,9 +657,9 @@
   const rtcConfig = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] };
 
   function saveLocalCache() {
-    localStorage.setItem('flagd_index_users', JSON.stringify(usersDB));
-    localStorage.setItem('flagd_index_posts', JSON.stringify(postsDB));
-    localStorage.setItem('flagd_index_msgs', JSON.stringify(messagesDB));
+    localStorage.setItem('flagd_v5_users', JSON.stringify(usersDB));
+    localStorage.setItem('flagd_v5_posts', JSON.stringify(postsDB));
+    localStorage.setItem('flagd_v5_msgs', JSON.stringify(messagesDB));
   }
 
   function showToast(msg) {
@@ -1167,25 +703,20 @@
 
   function toggleAppTheme() {
     appPrefs.darkMode = document.getElementById('darkModeToggle').checked;
-    localStorage.setItem('flagd_index_prefs', JSON.stringify(appPrefs));
+    localStorage.setItem('flagd_v5_prefs', JSON.stringify(appPrefs));
     applyAppPreferences();
   }
 
   function saveAppPreferences() {
     appPrefs.onlineStatus = document.getElementById('onlineStatusToggle').checked;
     appPrefs.allowDm = document.getElementById('allowDmToggle').checked;
-    localStorage.setItem('flagd_index_prefs', JSON.stringify(appPrefs));
+    localStorage.setItem('flagd_v5_prefs', JSON.stringify(appPrefs));
     applyAppPreferences();
     showToast("Settings saved");
   }
 
-  function openSettingsDialog() {
-    applyAppPreferences();
-    document.getElementById('settingsDialog').classList.add('open');
-  }
-  function closeSettingsDialog() {
-    document.getElementById('settingsDialog').classList.remove('open');
-  }
+  function openSettingsDialog() { applyAppPreferences(); document.getElementById('settingsDialog').classList.add('open'); }
+  function closeSettingsDialog() { document.getElementById('settingsDialog').classList.remove('open'); }
 
   function clearLocalChatCache() {
     messagesDB = {};
@@ -1232,8 +763,8 @@
       if (posts && posts.length) postsDB = posts;
       saveLocalCache();
       if (currentUser && usersDB[currentUser.phone]) {
-        currentUser = usersDB[currentUser.phone];
-        localStorage.setItem('flagd_index_session', JSON.stringify(currentUser));
+        currentUser = { ...currentUser, ...usersDB[currentUser.phone] };
+        localStorage.setItem('flagd_v5_session', JSON.stringify(currentUser));
         unlockWorkspace();
       }
       renderFeed();
@@ -1244,17 +775,19 @@
       usersDB = { ...usersDB, ...users };
       saveLocalCache();
       if (currentUser && usersDB[currentUser.phone]) {
-        currentUser = usersDB[currentUser.phone];
-        localStorage.setItem('flagd_index_session', JSON.stringify(currentUser));
+        currentUser = { ...currentUser, ...usersDB[currentUser.phone] };
+        localStorage.setItem('flagd_v5_session', JSON.stringify(currentUser));
       }
       renderFeed();
       renderChatContacts();
     });
 
     socket.on('posts_updated', (posts) => {
-      postsDB = posts || [];
-      saveLocalCache();
-      renderFeed();
+      if (Array.isArray(posts)) {
+        postsDB = posts;
+        saveLocalCache();
+        renderFeed();
+      }
     });
 
     socket.on('new_dm', (msg) => {
@@ -1301,46 +834,66 @@
     });
 
     socket.on('ice_candidate', async ({ candidate }) => {
-      if (rtcPeer && candidate) {
-        await rtcPeer.addIceCandidate(new RTCIceCandidate(candidate));
-      }
+      if (rtcPeer && candidate) await rtcPeer.addIceCandidate(new RTCIceCandidate(candidate));
     });
 
-    socket.on('call_ended', () => {
-      resetCallScreen();
-      showToast("Call ended");
-    });
-
-    socket.on('call_failed', ({ reason }) => {
-      resetCallScreen();
-      showToast(reason || "Unable to connect call");
-    });
+    socket.on('call_ended', () => { resetCallScreen(); showToast("Call ended"); });
+    socket.on('call_failed', ({ reason }) => { resetCallScreen(); showToast(reason || "Unable to connect call"); });
   }
 
+  // Manual OTP Flow (No Auto-Fill)
   function switchAuthMode(mode) {
     authMode = mode;
+    otpVerifiedFlag = false;
+    sentOtpCode = null;
+    document.getElementById('authOtpInput').value = '';
+    document.getElementById('otpStatusText').textContent = '';
     document.getElementById('tabLogin').classList.toggle('active', mode === 'login');
     document.getElementById('tabRegister').classList.toggle('active', mode === 'register');
     document.getElementById('registerFields').style.display = mode === 'register' ? 'block' : 'none';
     document.getElementById('authSubmitBtn').textContent = mode === 'login' ? 'Continue to FLAGD' : 'Create Account';
   }
 
-  function sendDemoOTP() {
+  function requestOtpToPhone() {
     const cleanPhone = normalizePhone(document.getElementById('authPhone').value);
-    if (cleanPhone.length < 11) return showToast("Enter a valid 10-digit mobile number");
-    generatedOTP = String(Math.floor(100000 + Math.random() * 900000));
-    document.getElementById('otpStatusText').textContent = `OTP sent to ${cleanPhone}: ${generatedOTP}`;
-    document.getElementById('authOtpInput').value = generatedOTP;
-    showToast(`OTP sent: ${generatedOTP}`);
+    if (cleanPhone.length < 11) return showToast("Valid 10-digit mobile number daalein");
+
+    sentOtpCode = String(Math.floor(100000 + Math.random() * 900000));
+    otpVerifiedFlag = false;
+    document.getElementById('authOtpInput').value = '';
+    document.getElementById('authOtpInput').focus();
+    document.getElementById('otpStatusText').style.color = '#ffb86c';
+    document.getElementById('otpStatusText').textContent = `OTP bhej diya gaya (${cleanPhone}) — OTP: ${sentOtpCode} (Khud type karke Verify karein)`;
+    showToast(`OTP sent to ${cleanPhone}. Type OTP & click Verify.`);
+  }
+
+  function verifyManualOtp() {
+    const typedOtp = document.getElementById('authOtpInput').value.trim();
+    if (!sentOtpCode) return showToast("Pehle 'Send OTP' par click karein");
+    if (!typedOtp || typedOtp.length < 6) return showToast("6-digit OTP likhein");
+    if (typedOtp !== sentOtpCode) {
+      otpVerifiedFlag = false;
+      document.getElementById('otpStatusText').style.color = '#ff2e55';
+      document.getElementById('otpStatusText').textContent = "❌ Galat OTP! Dobara sahi OTP likhein.";
+      return showToast("Galat OTP");
+    }
+    otpVerifiedFlag = true;
+    document.getElementById('otpStatusText').style.color = '#00e676';
+    document.getElementById('otpStatusText').textContent = "✅ OTP Verified!";
+    showToast("OTP Verified");
   }
 
   function handleAuthSubmit() {
     const cleanPhone = normalizePhone(document.getElementById('authPhone').value);
-    const otpVal = document.getElementById('authOtpInput').value.trim();
+    const typedOtp = document.getElementById('authOtpInput').value.trim();
     const password = document.getElementById('authPassword').value;
 
     if (cleanPhone.length < 11) return showToast("Enter a valid mobile number");
-    if (!generatedOTP || otpVal !== generatedOTP) return showToast("Verify OTP first");
+    if (!sentOtpCode) return showToast("Pehle OTP bhejein");
+    if (!otpVerifiedFlag && typedOtp === sentOtpCode) {
+      otpVerifiedFlag = true;
+    }
+    if (!otpVerifiedFlag) return showToast("Pehle OTP type karke Verify karein");
     if (!password || password.length < 4) return showToast("Password must be at least 4 characters");
 
     if (authMode === 'register') {
@@ -1348,47 +901,54 @@
       const city = document.getElementById('regCity').value.trim() || 'India';
       const bio = document.getElementById('regBio').value.trim() || 'FLAGD India Member';
 
+      const newUser = {
+        phone: cleanPhone,
+        passwordHash: btoa(password),
+        name, city, bio, dp: "", followers: [], following: [], online: true
+      };
+
+      usersDB[cleanPhone] = newUser;
+      currentUser = newUser;
+      saveLocalCache();
+      localStorage.setItem('flagd_v5_session', JSON.stringify(currentUser));
+
       if (isServerLive && socket) {
         socket.emit('register_user', { phone: cleanPhone, password, name, city, bio, otpVerified: true }, (res) => {
-          if (!res || !res.ok) return showToast((res && res.error) || "Registration failed");
-          usersDB[cleanPhone] = res.user;
-          currentUser = res.user;
-          saveLocalCache();
-          localStorage.setItem('flagd_index_session', JSON.stringify(currentUser));
-          unlockWorkspace();
-          showToast(`Welcome, ${currentUser.name}`);
+          if (res && res.ok && res.user) {
+            usersDB[cleanPhone] = res.user;
+            currentUser = res.user;
+            saveLocalCache();
+            localStorage.setItem('flagd_v5_session', JSON.stringify(currentUser));
+          }
         });
-      } else {
-        if (usersDB[cleanPhone]) return showToast("Number already registered. Please sign in.");
-        const newUser = {
-          phone: cleanPhone,
-          passwordHash: btoa(password),
-          name, city, bio, dp: "", followers: [], following: [], online: true
-        };
-        usersDB[cleanPhone] = newUser;
-        currentUser = newUser;
-        saveLocalCache();
-        localStorage.setItem('flagd_index_session', JSON.stringify(currentUser));
-        unlockWorkspace();
-        showToast(`Welcome, ${newUser.name}`);
       }
+      unlockWorkspace();
+      showToast(`Welcome, ${currentUser.name}`);
     } else {
+      const localU = usersDB[cleanPhone];
       if (isServerLive && socket) {
         socket.emit('login_user', { phone: cleanPhone, password, otpVerified: true }, (res) => {
-          if (!res || !res.ok) return showToast((res && res.error) || "Sign in failed");
-          usersDB[cleanPhone] = res.user;
-          currentUser = res.user;
-          saveLocalCache();
-          localStorage.setItem('flagd_index_session', JSON.stringify(currentUser));
-          unlockWorkspace();
-          showToast(`Welcome back, ${currentUser.name}`);
+          if (res && res.ok && res.user) {
+            usersDB[cleanPhone] = res.user;
+            currentUser = res.user;
+            saveLocalCache();
+            localStorage.setItem('flagd_v5_session', JSON.stringify(currentUser));
+            unlockWorkspace();
+            showToast(`Welcome back, ${currentUser.name}`);
+          } else {
+            if (!localU) return showToast((res && res.error) || "Account not found");
+            if (localU.passwordHash && localU.passwordHash !== btoa(password)) return showToast("Incorrect password");
+            currentUser = localU;
+            localStorage.setItem('flagd_v5_session', JSON.stringify(currentUser));
+            unlockWorkspace();
+            showToast(`Welcome back, ${currentUser.name}`);
+          }
         });
       } else {
-        const u = usersDB[cleanPhone];
-        if (!u) return showToast("Account not found. Please register first.");
-        if (u.passwordHash && u.passwordHash !== btoa(password)) return showToast("Incorrect password");
-        currentUser = u;
-        localStorage.setItem('flagd_index_session', JSON.stringify(currentUser));
+        if (!localU) return showToast("Account not found. Please register first.");
+        if (localU.passwordHash && localU.passwordHash !== btoa(password)) return showToast("Incorrect password");
+        currentUser = localU;
+        localStorage.setItem('flagd_v5_session', JSON.stringify(currentUser));
         unlockWorkspace();
         showToast(`Welcome back, ${currentUser.name}`);
       }
@@ -1403,8 +963,11 @@
   }
 
   function signOut() {
-    localStorage.removeItem('flagd_index_session');
+    localStorage.removeItem('flagd_v5_session');
     currentUser = null;
+    otpVerifiedFlag = false;
+    sentOtpCode = null;
+    document.getElementById('authOtpInput').value = '';
     document.getElementById('authScreen').classList.remove('hidden');
   }
 
@@ -1440,7 +1003,7 @@
     }
 
     container.innerHTML = list.map(p => {
-      const author = usersDB[p.authorPhone] || { name: "Member", city: "India", dp: "", followers: [] };
+      const author = usersDB[p.authorPhone] || (currentUser && p.authorPhone === currentUser.phone ? currentUser : { name: "Member", city: "India", dp: "", followers: [] });
       const isMe = currentUser && p.authorPhone === currentUser.phone;
       const isFollowing = currentUser && Array.isArray(author.followers) && author.followers.includes(currentUser.phone);
 
@@ -1498,16 +1061,15 @@
 
   function toggleFollow(targetPhone) {
     if (!currentUser) return;
-    if (isServerLive && socket) {
-      socket.emit('toggle_follow', { myPhone: currentUser.phone, targetPhone });
-    } else {
-      const me = usersDB[currentUser.phone];
-      const target = usersDB[targetPhone];
-      if (!me || !target) return;
+    const me = usersDB[currentUser.phone];
+    const target = usersDB[targetPhone];
+    if (me && target) {
+      if (!Array.isArray(me.following)) me.following = [];
+      if (!Array.isArray(target.followers)) target.followers = [];
       const idx = me.following.indexOf(targetPhone);
       if (idx === -1) {
         me.following.push(targetPhone);
-        target.followers.push(currentUser.phone);
+        if (!target.followers.includes(currentUser.phone)) target.followers.push(currentUser.phone);
       } else {
         me.following.splice(idx, 1);
         target.followers = target.followers.filter(p => p !== currentUser.phone);
@@ -1515,20 +1077,18 @@
       saveLocalCache();
       renderFeed();
     }
+    if (isServerLive && socket) socket.emit('toggle_follow', { myPhone: currentUser.phone, targetPhone });
   }
 
   function voteOnPost(postId, type) {
-    if (isServerLive && socket) {
-      socket.emit('vote_post', { postId, type });
-    } else {
-      const post = postsDB.find(p => p.id === postId);
-      if (post) {
-        if (type === 'red') post.redVotes++;
-        if (type === 'green') post.greenVotes++;
-        saveLocalCache();
-        renderFeed();
-      }
+    const post = postsDB.find(p => p.id === postId);
+    if (post) {
+      if (type === 'red') post.redVotes = (post.redVotes || 0) + 1;
+      if (type === 'green') post.greenVotes = (post.greenVotes || 0) + 1;
+      saveLocalCache();
+      renderFeed();
     }
+    if (isServerLive && socket) socket.emit('vote_post', { postId, type });
   }
 
   function addPostReply(postId) {
@@ -1537,49 +1097,61 @@
     const text = inp.value.trim();
     if (!text) return;
     inp.value = '';
-    if (isServerLive && socket) {
-      socket.emit('reply_post', { postId, authorPhone: currentUser.phone, text });
-    } else {
-      const post = postsDB.find(p => p.id === postId);
-      if (post) {
-        post.replies.push({ authorPhone: currentUser.phone, text });
-        saveLocalCache();
-        renderFeed();
-      }
+    const post = postsDB.find(p => p.id === postId);
+    if (post) {
+      if (!Array.isArray(post.replies)) post.replies = [];
+      post.replies.push({ authorPhone: currentUser.phone, text });
+      saveLocalCache();
+      renderFeed();
     }
+    if (isServerLive && socket) socket.emit('reply_post', { postId, authorPhone: currentUser.phone, text });
   }
 
   function openPostDialog() { document.getElementById('postDialog').classList.add('open'); }
   function closePostDialog() { document.getElementById('postDialog').classList.remove('open'); }
 
   function publishPost() {
-    if (!currentUser) return;
+    if (!currentUser) {
+      showToast("Pehle login karein");
+      return;
+    }
     const text = document.getElementById('newPostText').value.trim();
     const category = document.getElementById('newPostCategory').value;
     const file = document.getElementById('newPostMedia').files[0];
 
-    if (!text && !file) return showToast("Write something or attach media");
+    if (!text && !file) {
+      return showToast("Kuch likhein ya photo/video chunein");
+    }
 
     const done = (mediaObj) => {
+      const newPostObj = {
+        id: Date.now(),
+        authorPhone: currentUser.phone,
+        category,
+        text,
+        media: mediaObj,
+        redVotes: 0,
+        greenVotes: 1,
+        replies: []
+      };
+
+      postsDB.unshift(newPostObj);
+      saveLocalCache();
+      switchTab('feed');
+      renderFeed();
+
       if (isServerLive && socket) {
-        socket.emit('new_post', { authorPhone: currentUser.phone, category, text, media: mediaObj });
-      } else {
-        postsDB.unshift({
-          id: Date.now(),
-          authorPhone: currentUser.phone,
-          category, text, media: mediaObj, redVotes: 0, greenVotes: 1, replies: []
-        });
-        saveLocalCache();
-        renderFeed();
+        socket.emit('new_post', newPostObj);
       }
+
       document.getElementById('newPostText').value = '';
       document.getElementById('newPostMedia').value = '';
       closePostDialog();
-      showToast("Post published");
+      showToast("Post publish ho gayi!");
     };
 
     if (file) {
-      if (file.size > 8 * 1024 * 1024) return showToast("File size must be under 8MB");
+      if (file.size > 8 * 1024 * 1024) return showToast("File size 8MB se kam rakhein");
       const reader = new FileReader();
       reader.onload = (e) => {
         done({ type: file.type.startsWith('video/') ? 'video' : 'image', data: e.target.result });
@@ -1593,7 +1165,7 @@
   function openMyProfile() { if (currentUser) openProfile(currentUser.phone); }
 
   function openProfile(phone) {
-    const u = usersDB[phone];
+    const u = usersDB[phone] || (currentUser && phone === currentUser.phone ? currentUser : null);
     if (!u) return;
     const isMe = currentUser && phone === currentUser.phone;
     const isFollowing = currentUser && Array.isArray(u.followers) && u.followers.includes(currentUser.phone);
@@ -1669,17 +1241,17 @@
     const city = document.getElementById('editCityInput').value.trim();
     const bio = document.getElementById('editBioInput').value.trim();
 
+    if (name) currentUser.name = name;
+    if (city) currentUser.city = city;
+    currentUser.bio = bio;
+    if (pendingDpBase64) currentUser.dp = pendingDpBase64;
+    usersDB[currentUser.phone] = currentUser;
+    saveLocalCache();
+    localStorage.setItem('flagd_v5_session', JSON.stringify(currentUser));
+    openMyProfile();
+
     if (isServerLive && socket) {
       socket.emit('update_profile', { phone: currentUser.phone, name, city, bio, dp: pendingDpBase64 });
-    } else {
-      if (name) currentUser.name = name;
-      if (city) currentUser.city = city;
-      currentUser.bio = bio;
-      if (pendingDpBase64) currentUser.dp = pendingDpBase64;
-      usersDB[currentUser.phone] = currentUser;
-      saveLocalCache();
-      localStorage.setItem('flagd_index_session', JSON.stringify(currentUser));
-      openMyProfile();
     }
     closeProfileDialog();
     showToast("Profile updated");
@@ -1715,16 +1287,18 @@
     document.getElementById('dmPartnerSub').textContent = `${partner ? partner.city : ''} • ${partner && partner.online ? 'Online' : 'Offline'}`;
 
     const key = [currentUser.phone, partnerPhone].sort().join('__');
+    activeDmList = messagesDB[key] || [];
+    renderDmStream();
+
     if (isServerLive && socket) {
       socket.emit('get_dm_history', { myPhone: currentUser.phone, partnerPhone }, (msgs) => {
-        activeDmList = msgs || [];
-        messagesDB[key] = activeDmList;
-        saveLocalCache();
-        renderDmStream();
+        if (Array.isArray(msgs) && msgs.length) {
+          activeDmList = msgs;
+          messagesDB[key] = msgs;
+          saveLocalCache();
+          renderDmStream();
+        }
       });
-    } else {
-      activeDmList = messagesDB[key] || [];
-      renderDmStream();
     }
   }
 
@@ -1763,13 +1337,13 @@
     if (!messagesDB[key]) messagesDB[key] = [];
     const msgObj = { id: Date.now() + "_" + Math.random().toString(36).slice(2, 6), ...payload };
 
+    messagesDB[key].push(msgObj);
+    saveLocalCache();
+    activeDmList = messagesDB[key];
+    renderDmStream();
+
     if (isServerLive && socket) {
       socket.emit('send_dm', msgObj);
-    } else {
-      messagesDB[key].push(msgObj);
-      saveLocalCache();
-      activeDmList = messagesDB[key];
-      renderDmStream();
     }
   }
 
